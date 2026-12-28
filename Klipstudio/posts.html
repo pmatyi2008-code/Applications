@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindset Vault · Results</title>
+<style>
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:28px 20px;background:#10191d;color:#fbf6e8;font:15px/1.5 system-ui}a,b,output{color:#ffcf70}h1{font-size:30px;margin:6px 0 16px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,label,p{color:#bdcbcd}#stats,.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+article,section{background:#19272b;padding:18px;border-radius:12px;min-width:0}strong{font-size:24px;display:block;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:1fr 1.6fr;gap:18px;margin:20px 0}button,input,select,textarea,.file{color:inherit;background:#24363c;border:1px solid #425961;padding:10px;border-radius:7px;font:inherit;max-width:100%}button,.file{cursor:pointer}button:hover,.file:hover,button[aria-current=true]{border-color:#ffcf70;color:#ffcf70}
+nav button{width:100%;margin-bottom:5px;text-align:left;background:transparent;display:flex;gap:9px;justify-content:space-between;align-items:center}
+nav span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav small{white-space:nowrap;font-size:12px}
+h2{font-size:22px;margin:0 0 10px}.fields{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}input,select,textarea{width:100%;display:block;color:white;margin-top:3px;min-width:0}label{min-width:0}#task{padding:12px;background:#0f1b1e;border-radius:7px;color:#8ce5c0}#status{display:block;margin:12px 0}#status.error{color:#ffac9a}footer{justify-content:start}summary{cursor:pointer}details{margin-top:20px}progress{width:100%;accent-color:#ffcf70}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{max-height:174px;overflow:auto}#stats{grid-template-columns:1fr 1fr}article{padding:11px}body{padding:14px}strong{font-size:19px}}
+</style>
+<header><b>MV　/　Mindset Vault</b><a href="KEZDES.html">Review Videos →</a></header>
+<h1>Results of the first 10 videos</h1>
+<div id="stats">
+<article><small>Published</small><strong id="published"></strong></article>
+<article><small>Verified views</small><strong id="views"></strong></article>
+<article><small>Campaign estimate</small><strong id="estimate"></strong></article>
+<article><small>Amount received</small><strong id="paid"></strong></article>
+</div>
+<main><nav></nav><section><h2></h2>
+<div class="fields">
+<label>Platform<select id="platform"><option value="">Not selected</option><option>YouTube Shorts</option><option>Instagram Reels</option><option>Other</option></select></label>
+<label>Publication by local time<input type="datetime-local" id="date"></label>
+<label class="wide">Post URL<input id="url" type="url" placeholder="https://…" maxlength="1200"></label>
+<label>View within 24 hours<input id="day" type="number" min="0" step="1" inputmode="numeric"></label>
+<label>View in 7 days<input id="week" type="number" min="0" step="1" inputmode="numeric"></label>
+<label>Accepted view<input id="valid" type="number" min="0" step="1" inputmode="numeric"></label>
+<label>Amount received (USD)<input id="cash" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label class="wide">Notes<textarea rows="2" id="notes" maxlength="2000" placeholder="Authorization, campaign surrender, feedback…"></textarea></label>
+</div>
+<p id="task"></p><progress max="2000" value="0" aria-label="Accepted views to the threshold"></progress>
+<output id="indicator"></output></section></main>
+<footer><button id="backup">Backup</button><label class="file">Load Backup<input id="loadfile" accept=".json" type="file" style="display:none"></label><button id="csv">Download Table</button></footer>
+<small id="status" role="status">Enter the numbers manually. Data remain in place. Make backup before changing your device.</small>
+<details open><summary>How does the diary count?</summary>
+<p>I count on at least 2 000 views per client, up to USD 1.35 per thousand views, up to USD 400. The estimate takes into account all views that have been accepted when reaching the threshold. The remaining framework of the campaign and approval are unknown and therefore the estimate is not guaranteed payment.</p>
+<p>For a clip, you can record an publication. The completion of the date indicates the video as published. The log does not check campaign permits or upload anything. Empty field means missing data.</p></details>
+<script>
+const clips=__VIDEOS__,q=s=>document.querySelector(s),key='mindset-vault-results-v1',fields=['platform','date','url','day','week','valid','cash','notes'];
+const number=n=>n.toLocaleString('en-US'),money=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function cents(n){return n<2000?0:Math.min(40000,Math.round(n*135/1000))}
+function total(rows){return rows.reduce((a,r)=>[a[0]+Number(!!r.date),a[1]+Number(r.valid||0),a[2]+cents(+r.valid||0),a[3]+Math.round(100*(+r.cash||0))],[0,0,0,0])}
+const empty=()=>Object.fromEntries(fields.map(k=>[k,'']));
+function check(row){
+ if(!row||fields.some(k=>typeof row[k]!=='string'||row[k].length>2000))throw Error('Missing data.')
+ for(const k of ['day','week','valid','cash']){
+  const s=row[k];if(s!==''&&!(k==='cash'?/^\d{1,9}(\.\d{1,2})?$/:/^\d{1,12}$/).test(s))throw Error('Specify non-negative overall ratings and up to two decimal places.')
+ }
+ if(!['','YouTube Shorts','Instagram Reels','Other'].includes(row.platform))throw Error('Unknown platform.')
+ if(row.date&&(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(row.date)||!Number.isFinite(Date.parse(row.date))))throw Error('Error date.')
+ return Object.fromEntries(fields.map(k=>[k,row[k]]))
+}
+function restore(raw){const obj=JSON.parse(raw);if(obj.version!==1)throw Error('Unknown rescue format.');return clips.map(c=>check(obj.data[c.id]))}
+let rows=clips.map(empty),index=0;
+function note(msg,error=false){q('#status').textContent=msg;q('#status').className=error?'error':''}
+try{const raw=localStorage.getItem(key);if(raw)rows=restore(raw)}catch{note('Could not read local data. Use the backup to load.',true)}
+function snapshot(){return JSON.stringify({version:1,data:Object.fromEntries(clips.map((c,i)=>[c.id,rows[i]]))},null,2)}
+function persist(){try{localStorage.setItem(key,snapshot());note('Save in your browser. You can use the backup to transfer it to another device.')}catch{note('Local backup is not available. Download the backup before closing.',true)}}
+function todo(r,now=Date.now()){
+ if(!r.date)return 'No fixed publication.'
+ const h=(now-Date.parse(r.date))/3600000
+ if(h<0)return 'The date of publication is in the future.'
+ if(!r.url)return 'Missing the post link.'
+ if(h>=24&&!r.day)return 'Enter the first 24 hours views.'
+ if(h>=168&&!r.week)return 'Enter the first week views.'
+ if(h<24)return 'Until the 24-hour measurement, '+Math.ceil(24-h)+' It’s time.'
+ if(h<168)return 'Until the weekly measurement, '+Math.ceil(168-h)+' It’s time.'
+ return r.valid?'The ratings are back.':'Accepted ratings are still missing.'
+}
+function draw(){
+ const [count,v,est,cash]=total(rows);
+ q('#published').textContent=count+' / '+clips.length;q('#views').textContent=number(v);q('#estimate').textContent=money(est);q('#paid').textContent=money(cash);
+ const r=rows[index],n=Number(r.valid);q('#task').textContent=todo(r);
+ q('progress').value=Math.min(n,2000);q('#indicator').textContent=r.valid===''?'Accepted ratings are still unknown.':n<2000?'Up to the threshold '+number(2000-n)+' need an accepted view.':'Clip Estimation · '+money(cents(n));
+ clips.forEach((c,i)=>{const b=q('nav').children[i];b.setAttribute('aria-current',index===i);b.lastChild.textContent=rows[i].valid!==''?number(+rows[i].valid):rows[i].date?'Published':'–'})
+}
+function show(i){index=i;q('h2').textContent=clips[i].title;for(const k of fields)q('#'+k).value=rows[i][k];draw()}
+function update(){
+ try{const row=check(Object.fromEntries(fields.map(k=>[k,q('#'+k).value])));if(fields.some(k=>q('#'+k).validity.badInput))throw Error('Check the entered number.')
+ rows[index]=row;persist();draw();return true}catch(e){note('Not saved. '+e.message,true);return false}
+}
+clips.forEach((c,i)=>{const b=document.createElement('button'),s=document.createElement('span');s.textContent=String(i+1).padStart(2,'0')+'　'+c.title;b.title=c.title;b.append(s,document.createElement('small'));b.onclick=()=>{if(update())show(i)};q('nav').append(b)})
+for(const k of fields)q('#'+k).oninput=update;
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+q('#backup').onclick=()=>{if(update())download('Mindset-Vault-naplo.json',snapshot(),'application/json')};
+q('#loadfile').onchange=async ev=>{try{const file=ev.target.files[0];if(!file)return;if(file.size>500000)throw Error('Too Large File.');const next=restore(await file.text());if(confirm('The backup will replace the current log')){rows=next;persist();show(index)}}catch(e){note('Failure to load. '+e.message,true)}finally{ev.target.value=''}};
+function quote(v){let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function csv(){const table=[['Video','Address','Platform','Published','Link','24 hours','7 nap','Approved','USD received','Notes','Estimated USD']];rows.forEach((r,i)=>table.push([clips[i].file,clips[i].title,...fields.map(k=>k==='cash'?r[k].replace('.',','):r[k]),r.valid===''?'':(cents(+r.valid)/100).toFixed(2).replace('.',',')]));return '\uFEFF'+table.map(row=>row.map(quote).join(';')).join('\r\n')}
+q('#csv').onclick=()=>{if(update())download('Mindset-Vault-eredmenyek.csv',csv(),'text/csv;charset=utf-8')};
+show(0);setInterval(draw,60000)
+</script></html>

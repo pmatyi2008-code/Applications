@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#101719;color:#f5f2e8;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,summary,a,output{color:#8ce5c0}h1{font-size:clamp(24px,4vw,40px);margin:0}h2{font-size:26px;line-height:1.2;margin:12px 0}
+main{display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:4vw;margin:22px 0}
+video{width:100%;background:#000;aspect-ratio:9/16;border-radius:12px;max-height:76vh}
+button,select{cursor:pointer;background:#243237;color:inherit;border:1px solid #435355;border-radius:8px;padding:10px 14px;font:inherit}
+button:hover,button[aria-current=true],.copy{background:#8ce5c0;color:#10271e}nav{justify-content:start;gap:6px;margin-top:18px}
+aside{background:#202b2f;border-radius:12px;padding:18px;margin:18px 0}aside p{margin:0 0 14px;white-space:pre-line}
+details,footer{border-top:1px solid #425351;margin-top:16px;padding-top:16px}summary{cursor:pointer}
+input{accent-color:#8ce5c0;width:18px;height:18px;vertical-align:middle}label{display:block;padding:5px 0}
+@media(max-width:700px){main{display:block}video{max-height:52vh}nav button{padding:7px 10px}body{padding:16px}}
+</style>
+<header><h1>The first ten videos</h1><a href="Ellenorzes/VAGASPROBA.mp4">* Slaughter test · 10 klip</a><a href="NAPLO.html">Results log →</a><output id="count"></output></header>
+<p>As a paid campaign, don’t put it on TikTok <a href="https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-politics-government-and-elections">TikTok Code</a> prohibits paid content promoting the member-in-Office. Check the eligibility and the following campaign conditions on other surfaces.</p><nav></nav><main><video controls playsinline preload="metadata"></video>
+<section><small id="source"></small><h2 lang="en"></h2>
+<button id="titlecopy">Copy Address</button>
+<aside><p lang="en" id="post"></p><button class="copy" id="copy">Copy post text</button></aside>
+<a id="file"></a>
+<details><summary>Source times and English transcript</summary><p id="times"></p><p lang="en" id="words"></p></details>
+<details open><summary>Own control</summary>
+<label><input type="checkbox">I looked through the picture, sound and cuts.</label>
+<label><input type="checkbox">I checked the English subtitles and the report.</label>
+<label><input type="checkbox">The preview of the cell phone shows all text.</label>
+</details><footer><button id="prev">← Previous</button><button id="next">Next →</button></footer></section></main>
+<details open><summary>Campaign terms based on local specifications</summary>
+<p>Please clarify the acceptance of Whisper subtitles and AI-supported editing with the organizer. It excludes video edited with AI. The named posting surfaces are TikTok and Instagram. YouTube is only available for analytics.</p>
+<p><a href="SZERVEZO.txt">English message to the organizer</a> · <a href="NAPLO-SABLON.csv">Postage Log</a> · <a href="ELOKEP.jpg">All ten starting pictures</a></p>
+<p>A <a href="https://support.google.com/youtube/answer/154235?hl=hu">YouTube information on paid cooperation</a> based on the video profile, mark the paid promotion. The EU’s political adverts are banned by Google in the EU. Check the classification before publication. The organizer’s permission alone is not enough.</p>
+<p>Check the platform rules for paid content. Instagram your paid cooperation. Download the post link on the campaign page, Instagram for each clip <a href="https://forms.gle/1gC92YWnatTLD44A8">analytical form</a> with a screen image of statistics.</p>
+</details>
+<small id="storage">The pips are stored locally by this browser.</small>
+<script>
+const data=__DATA__,q=s=>document.querySelector(s),boxes=[...document.querySelectorAll('input')];
+let index=0, state={};
+function warn(){q('#storage').textContent='Local rescue is not available, pips are lost when closed.'}
+try{state=JSON.parse(localStorage.getItem('batch')||'{}')}catch{warn()}
+const done=x=>state[x.hash]?.filter(Boolean).length===3;
+function progress(){
+ q('#count').textContent=data.filter(done).length+' / '+data.length+' checked';
+ data.forEach((x,i)=>{const b=q('nav').children[i];b.textContent=(done(x)?'✓ ':'')+x.file.slice(0,2);b.setAttribute('aria-current',i===index)})
+}
+function show(i){
+ index=i;const x=data[i];q('video').src=x.file;q('#file').href=x.file;
+ for(const k of ['source','times','words','post','file'])q('#'+k).textContent=x[k];
+ q('h2').textContent=x.title;
+ boxes.forEach((b,j)=>b.checked=!!state[x.hash]?.[j]);progress()
+}
+boxes.forEach(b=>b.onchange=()=>{state[data[index].hash]=boxes.map(b=>b.checked);progress();try{localStorage.setItem('batch',JSON.stringify(state))}catch{warn()}});
+data.forEach((x,i)=>{let b=document.createElement('button');b.title=x.title;b.onclick=()=>show(i);q('nav').append(b)});
+q('#next').onclick=()=>show((index+1)%data.length);q('#prev').onclick=()=>show((index+data.length-1)%data.length);
+function copy(button,selector){const b=q(button),label=b.textContent;b.onclick=async()=>{const t=q(selector);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copy ✓'}catch{const r=document.createRange();r.selectNodeContents(t);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected · ⌘C'}setTimeout(()=>b.textContent=label,2200)}}
+copy('#copy','#post');copy('#titlecopy','h2');show(0)
+</script></html>

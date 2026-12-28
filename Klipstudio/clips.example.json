@@ -1,0 +1,19 @@
+{
+  "videos": {
+    "part2": "demo.mp4"
+  },
+  "clips": [
+    {
+      "id": "demo",
+      "video": "part2",
+      "description": "Test 1",
+      "source": "Own Recording",
+      "sections": [
+        {
+          "start": 0,
+          "end": 35
+        }
+      ]
+    }
+  ]
+}

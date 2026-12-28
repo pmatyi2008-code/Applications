@@ -1,0 +1,22 @@
+name: biblia
+services:
+  biblia:
+    build: .
+    image: biblia-offline:1
+    container_name: biblia-offline
+    restart: unless-stopped
+    ports:
+      - "8083:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=8m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

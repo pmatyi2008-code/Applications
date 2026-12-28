@@ -1,0 +1,2 @@
+The bundled text is the King James Version of the Bible.
+Bible JSON project and license notice: https://github.com/thiagobodruk/bible (see BIBLE_JSON_LICENSE.txt).

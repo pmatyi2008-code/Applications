@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Dashboard Bible Bridge",
+  "version": "1.1.0",
+  "description": "Follow your own Bible.com plans and mark the days requested on Dashboard ready.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.bible.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Connect Bible app"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bible.com/users/*/reading-plans*"
+      ],
+      "js": [
+        "extract.js",
+        "completion.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1:8765/dashboard.html*"
+      ],
+      "js": [
+        "dashboard.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

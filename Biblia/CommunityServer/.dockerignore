@@ -1,0 +1,11 @@
+*
+!server.py
+!admin.py
+!admin.js
+!admin.html
+!Dockerfile
+
+!accounts.py
+!compose.yaml
+!web/
+!web/**

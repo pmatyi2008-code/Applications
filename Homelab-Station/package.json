@@ -1,0 +1,86 @@
+{
+  "name": "homelab-station",
+  "version": "1.1.1",
+  "description": "Homelab control panel for macOS",
+  "main": "electron/main.cjs",
+  "author": "Homelab Station",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env HOMELAB_DEV=1 electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.cjs",
+    "dist": "npm run build && electron-builder --mac dmg --arm64",
+    "start": "electron .",
+    "test:ui": "node scripts/smoke.cjs",
+    "test:integration": "node scripts/integration.cjs"
+  },
+  "build": {
+    "appId": "hu.homelab.station",
+    "productName": "Homelab Station",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "assets/icon.png"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg"
+      ],
+      "identity": "-",
+      "icon": "assets/icon.icns",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "title": "Homelab Station",
+      "artifactName": "Homelab-Station-${version}-${arch}.${ext}",
+      "window": {
+        "width": 640,
+        "height": 420
+      },
+      "contents": [
+        {
+          "x": 180,
+          "y": 190
+        },
+        {
+          "x": 460,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "lucide-react": "^1.64.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shell-quote": "^1.12.0",
+    "ssh2": "^1.17.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "cross-env": "^10.1.0",
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "wait-on": "^9.5.1"
+  }
+}

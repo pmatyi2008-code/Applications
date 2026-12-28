@@ -1,0 +1,3 @@
+const fs=require('node:fs'),vm=require('node:vm');
+const ctx=vm.createContext({CONFIG:{lat:47.4979,lon:19.0402},URL});vm.runInContext(fs.readFileSync('weather/weather.js','utf8'),ctx);
+(async()=>{const url=vm.runInContext('weatherURL().href',ctx),res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();fs.writeFileSync('tests/weather-live.json',JSON.stringify(j,null,2));console.log(JSON.stringify({timezone:j.timezone,days:j.daily.time.length,hours:j.hourly.time.length,currentFields:Object.keys(j.current),dailyFields:Object.keys(j.daily)}));})().catch(e=>{console.error(e);process.exit(1)});
