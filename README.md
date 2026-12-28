@@ -1,42 +1,34 @@
 # Applications
 
-Nine projects for macOS, the web, mobile devices and Minecraft Java Edition. Start with the guide for the app you want. Each guide explains how to run it, what to install first and which features need separate resources.
+Find an app, download a release or open its setup guide. Each project has its own source code, issue tracker and release history.
 
-[Download the English release](https://github.com/pmatyi2008-code/Applications/releases/tag/v1.0.0) · [Verify the downloads](https://github.com/pmatyi2008-code/Applications/releases/download/v1.0.0/SHA256SUMS.txt) · [Report a problem](https://github.com/pmatyi2008-code/Applications/issues)
+## Mac utilities and Minecraft downloads
 
-## Choose an app
-
-| Project | What you can do | Getting started |
+| Project | What it does | Download |
 | --- | --- | --- |
-| [WinBridge](WinBridge/) | Run compatible Windows programs on a Mac and manage separate environments. | [Build on macOS](WinBridge/#build) |
-| [Bible](Biblia/) | Read all 66 books of the King James Version, navigate chapters and keep reading locally. | [Start the web reader](Biblia/#read-in-a-browser) |
-| [Dashboard](Dashboard/) | Put a clock, weather, departures, calendar and a reading plan on one screen. | [Run locally](Dashboard/#quick-start) |
-| [Homelab Station](Homelab-Station/) | Check Linux hosts and manage Docker Compose projects over SSH. | [Try the demo](Homelab-Station/#quick-start) |
-| [Feny](Feny/) | Adjust a compatible external monitor from the Mac menu bar. | [DMG · 1.1](https://github.com/pmatyi2008-code/Applications/releases/download/v1.0.0/Feny-1.1-English.dmg) |
-| [Rejtek](Rejtek/) | Show hidden Finder items and search for hidden files. | [DMG · 1.3.1](https://github.com/pmatyi2008-code/Applications/releases/download/v1.0.0/Rejtek-1.3.1-English.dmg) |
-| [Klipstudio](Klipstudio/) | Cut vertical clips and review subtitles from local video. | [Prepare a clip](Klipstudio/#quick-start) |
-| [Alkony100](Alkony100/) | Experiment with longer viewing distances and handheld lighting. | [Java agent](https://github.com/pmatyi2008-code/Applications/releases/download/v1.0.0/Alkony100.jar) |
-| [AlkonyLight](AlkonyLight/) | Add handheld torch lighting while keeping standard view distance limits. | [Java agent](https://github.com/pmatyi2008-code/Applications/releases/download/v1.0.0/AlkonyLight.jar) |
+| [Feny](https://github.com/pmatyi2008-code/Feny) | Adjust the brightness of compatible external displays from the macOS menu bar. | [DMG · 1.1](https://github.com/pmatyi2008-code/Feny/releases/tag/v1.1) |
+| [Rejtek](https://github.com/pmatyi2008-code/Rejtek) | Toggle hidden items in Finder and search for hidden files on macOS. | [DMG · 1.3.1](https://github.com/pmatyi2008-code/Rejtek/releases/tag/v1.3.1) |
+| [Alkony100](https://github.com/pmatyi2008-code/Alkony100) | Experiment with extended view distance and handheld lighting in Minecraft Java Edition 26.4.1. | [Java agent](https://github.com/pmatyi2008-code/Alkony100/releases/tag/v1.0.0) |
+| [AlkonyLight](https://github.com/pmatyi2008-code/AlkonyLight) | Add handheld torch lighting to Minecraft Java Edition 26.4.1 with standard view distance limits. | [Java agent](https://github.com/pmatyi2008-code/AlkonyLight/releases/tag/v1.0.0) |
 
-## Installation notes
+The Mac downloads require Apple Silicon and macOS 13 or later. They are locally signed without Apple notarization. Use just one Alkony agent per game profile. Each release includes a SHA-256 checksum.
 
-Both Mac downloads target Apple Silicon and macOS 13 or later. They are locally signed and have no Apple notarization. macOS may block them. Each project includes local build instructions. The two Java agents are for a specific Minecraft version. Read their compatibility notes before launching.
+## Build from source
 
-The other five projects ship as source. Clone the entire collection to keep shared files available.
-
-```sh
-git clone https://github.com/pmatyi2008-code/Applications.git
-cd Applications
-```
-
-For a full download check, put the four release files and `SHA256SUMS.txt` in the same folder and run `shasum -a 256 -c SHA256SUMS.txt` there.
+| Project | What it does | Instructions |
+| --- | --- | --- |
+| [WinBridge](https://github.com/pmatyi2008-code/WinBridge) | Run compatible Windows applications on macOS and manage separate Wine environments. | [Setup guide](https://github.com/pmatyi2008-code/WinBridge#readme) |
+| [Bible](https://github.com/pmatyi2008-code/Bible) | Read the King James Bible offline with a portable web reader and mobile builds. | [Setup guide](https://github.com/pmatyi2008-code/Bible#readme) |
+| [Dashboard](https://github.com/pmatyi2008-code/Dashboard) | Display weather, trains, calendars, clocks and a daily reading plan in a local browser. | [Setup guide](https://github.com/pmatyi2008-code/Dashboard#readme) |
+| [Homelab Station](https://github.com/pmatyi2008-code/Homelab-Station) | Monitor Linux hosts and manage Docker Compose projects from a macOS desktop over SSH. | [Setup guide](https://github.com/pmatyi2008-code/Homelab-Station#readme) |
+| [Klipstudio](https://github.com/pmatyi2008-code/Klipstudio) | Cut vertical clips from local videos and edit subtitles on macOS. | [Setup guide](https://github.com/pmatyi2008-code/Klipstudio#readme) |
 
 ## Feedback and support
 
-Please include your operating system, app version, steps to reproduce the issue and the outcome you expected. Remove names, login details, private addresses and tokens from logs and screenshots.
+Use the Issues tab of the relevant project for help. Include your operating system, app version and steps to reproduce the problem. Remove credentials and personal information before posting.
 
-If these tools save you time, a star or a reproducible bug report helps. Financial support will be available through the **Sponsor** button once GitHub Sponsors is active.
+Stars and feedback help other people discover these tools. Financial support will be available through the Sponsor button once GitHub Sponsors is active.
 
-## Credits and scope
+## Previous release
 
-Each project has its own dependencies and notices. The Minecraft utilities are independent projects. They are unaffiliated with Mojang and Microsoft. You supply your own games, accounts and licensed content. See the [WinBridge component notes](WinBridge/Resources/ThirdParty.md) for runtime sources.
+The [original collection and downloads](https://github.com/pmatyi2008-code/Applications/releases/tag/v1.0.0) remain available for existing links. Use the individual repositories above for future releases.
