@@ -6,12 +6,12 @@ Find an app, download a release or open its setup guide. Each project has its ow
 
 | Project | What it does | Download |
 | --- | --- | --- |
-| [Feny](https://github.com/pmatyi2008-code/Feny) | Adjust the brightness of compatible external displays from the macOS menu bar. | [DMG · 1.1](https://github.com/pmatyi2008-code/Feny/releases/tag/v1.1) |
-| [Rejtek](https://github.com/pmatyi2008-code/Rejtek) | Toggle hidden items in Finder and search for hidden files on macOS. | [DMG · 1.3.1](https://github.com/pmatyi2008-code/Rejtek/releases/tag/v1.3.1) |
-| [Alkony100](https://github.com/pmatyi2008-code/Alkony100) | Experiment with extended view distance and handheld lighting in Minecraft Java Edition 26.4.1. | [Java agent](https://github.com/pmatyi2008-code/Alkony100/releases/tag/v1.0.0) |
-| [AlkonyLight](https://github.com/pmatyi2008-code/AlkonyLight) | Add handheld torch lighting to Minecraft Java Edition 26.4.1 with standard view distance limits. | [Java agent](https://github.com/pmatyi2008-code/AlkonyLight/releases/tag/v1.0.0) |
+| [MonitorGlow](https://github.com/pmatyi2008-code/MonitorGlow) | Adjust the brightness of compatible external displays from the macOS menu bar. | [DMG · 1.2](https://github.com/pmatyi2008-code/MonitorGlow/releases/tag/v1.2) |
+| [HiddenScout](https://github.com/pmatyi2008-code/HiddenScout) | Toggle hidden items in Finder and search for hidden files on macOS. | [DMG · 1.4.0](https://github.com/pmatyi2008-code/HiddenScout/releases/tag/v1.4.0) |
+| [Dusk100](https://github.com/pmatyi2008-code/Dusk100) | Experiment with extended view distance and handheld lighting in Minecraft Java Edition 26.4.1. | [Java agent](https://github.com/pmatyi2008-code/Dusk100/releases/tag/v1.1.0) |
+| [DuskLight](https://github.com/pmatyi2008-code/DuskLight) | Add handheld torch lighting to Minecraft Java Edition 26.4.1 with standard view distance limits. | [Java agent](https://github.com/pmatyi2008-code/DuskLight/releases/tag/v1.1.0) |
 
-The Mac downloads require Apple Silicon and macOS 13 or later. They are locally signed without Apple notarization. Use just one Alkony agent per game profile. Each release includes a SHA-256 checksum.
+The Mac downloads require Apple Silicon and macOS 13 or later. They are locally signed without Apple notarization. Use just one Dusk agent per game profile. Each release includes a SHA-256 checksum.
 
 ## Build from source
 
@@ -21,7 +21,7 @@ The Mac downloads require Apple Silicon and macOS 13 or later. They are locally 
 | [Bible](https://github.com/pmatyi2008-code/Bible) | Read the King James Bible offline with a portable web reader and mobile builds. | [Setup guide](https://github.com/pmatyi2008-code/Bible#readme) |
 | [Dashboard](https://github.com/pmatyi2008-code/Dashboard) | Display weather, trains, calendars, clocks and a daily reading plan in a local browser. | [Setup guide](https://github.com/pmatyi2008-code/Dashboard#readme) |
 | [Homelab Station](https://github.com/pmatyi2008-code/Homelab-Station) | Monitor Linux hosts and manage Docker Compose projects from a macOS desktop over SSH. | [Setup guide](https://github.com/pmatyi2008-code/Homelab-Station#readme) |
-| [Klipstudio](https://github.com/pmatyi2008-code/Klipstudio) | Cut vertical clips from local videos and edit subtitles on macOS. | [Setup guide](https://github.com/pmatyi2008-code/Klipstudio#readme) |
+| [ClipWorkshop](https://github.com/pmatyi2008-code/ClipWorkshop) | Cut vertical clips from local videos and edit subtitles on macOS. | [Setup guide](https://github.com/pmatyi2008-code/ClipWorkshop#readme) |
 
 ## Feedback and support
 
