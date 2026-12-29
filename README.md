@@ -6,12 +6,13 @@ Find an app, download a release or open its setup guide. Each project has its ow
 
 | Project | What it does | Download |
 | --- | --- | --- |
+| [Awake](https://github.com/pmatyi2008-code/Awake) | Keep your MacBook awake with the lid closed. Set a timer, require AC power or watch a full-screen app. | [DMG and ZIP · 3.0](https://github.com/pmatyi2008-code/Awake/releases/tag/v3.0) |
 | [MonitorGlow](https://github.com/pmatyi2008-code/MonitorGlow) | Adjust the brightness of compatible external displays from the macOS menu bar. | [DMG · 1.2](https://github.com/pmatyi2008-code/MonitorGlow/releases/tag/v1.2) |
 | [HiddenScout](https://github.com/pmatyi2008-code/HiddenScout) | Toggle hidden items in Finder and search for hidden files on macOS. | [DMG · 1.4.0](https://github.com/pmatyi2008-code/HiddenScout/releases/tag/v1.4.0) |
 | [Dusk100](https://github.com/pmatyi2008-code/Dusk100) | Experiment with extended view distance and handheld lighting in Minecraft Java Edition 26.4.1. | [Java agent](https://github.com/pmatyi2008-code/Dusk100/releases/tag/v1.1.0) |
 | [DuskLight](https://github.com/pmatyi2008-code/DuskLight) | Add handheld torch lighting to Minecraft Java Edition 26.4.1 with standard view distance limits. | [Java agent](https://github.com/pmatyi2008-code/DuskLight/releases/tag/v1.1.0) |
 
-The Mac downloads require Apple Silicon and macOS 13 or later. They are locally signed without Apple notarization. Use just one Dusk agent per game profile. Each release includes a SHA-256 checksum.
+The Mac downloads require Apple silicon. Awake requires macOS 27.3 or later. MonitorGlow and HiddenScout require macOS 13 or later. They are locally signed without Apple notarization. Use just one Dusk agent per game profile. Each release includes a SHA-256 checksum.
 
 ## Build from source
 
